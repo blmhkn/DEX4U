@@ -84,8 +84,6 @@ public partial class VirtualDisplayBottomBar : Window
     private const uint SWP_NOACTIVATE = 0x0010;
     private const uint SWP_SHOWWINDOW = 0x0040;
     private const uint SWP_HIDEWINDOW = 0x0080;
-    private static readonly IntPtr HWND_TOPMOST = new(-1);
-    private static readonly IntPtr HWND_NOTOPMOST = new(-2);
 
     private readonly ObservableCollection<RecentDisplayApp> _recents = [];
     private readonly Action _onBack;
@@ -125,6 +123,7 @@ public partial class VirtualDisplayBottomBar : Window
     private BridgeLaunchMode _launchMode;
     private bool _windowModeAllowed = true;
     private bool _userHidden;
+    private int _openPopupCount;
 
     public bool IsUserHidden => _userHidden;
 
@@ -430,20 +429,19 @@ public partial class VirtualDisplayBottomBar : Window
         }
 
         var fg = GetForegroundWindow();
-        var zTarget = (fg == _scrcpyHwnd || fg == _selfHwnd || VirtualDisplayNavBar.IsOwnOrScrcpyWindow(fg))
-            ? HWND_TOPMOST
-            : HWND_NOTOPMOST;
+        var forceTopmost = fg == _scrcpyHwnd || fg == _selfHwnd || _openPopupCount > 0;
 
         if (!force && pxX == _lastX && pxY == _lastY && targetW == _lastW)
         {
-            SetWindowPos(_selfHwnd, zTarget, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+            VirtualDisplayNavBar.ApplyOverlayZOrder(_selfHwnd, _scrcpyHwnd, forceTopmost);
             return;
         }
 
         _lastX = pxX;
         _lastY = pxY;
         _lastW = targetW;
-        SetWindowPos(_selfHwnd, zTarget, pxX, pxY, targetW, barPxH, SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        SetWindowPos(_selfHwnd, IntPtr.Zero, pxX, pxY, targetW, barPxH, SWP_NOZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        VirtualDisplayNavBar.ApplyOverlayZOrder(_selfHwnd, _scrcpyHwnd, forceTopmost);
     }
 
     private IntPtr FindScrcpyWindowHandle(out uint pid)
@@ -783,7 +781,7 @@ public partial class VirtualDisplayBottomBar : Window
         e.Handled = true;
     }
 
-    private static (Popup Popup, StackPanel List) CreateModernPopup(UIElement target, double minWidth)
+    private (Popup Popup, StackPanel List) CreateModernPopup(UIElement target, double minWidth)
     {
         var list = new StackPanel();
         var card = new Border
@@ -805,6 +803,8 @@ public partial class VirtualDisplayBottomBar : Window
             StaysOpen = false,
             Child = card
         };
+        popup.Opened += (_, _) => _openPopupCount++;
+        popup.Closed += (_, _) => _openPopupCount = Math.Max(0, _openPopupCount - 1);
         return (popup, list);
     }
 
