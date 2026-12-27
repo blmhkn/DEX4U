@@ -31,10 +31,10 @@ Download each package independently from the [GitHub Releases (`v1.2.0`)](https:
 ### DEX4U Launcher — Start Menu (Category View) & Taskbar
 ![DEX4U Launcher Start Menu](docs/screenshots/dex4u-launcher-start.jpg)
 
-### Quick Panel, User Hub & Taskbar Controls
-| Quick Panel & Media Player | User & Personalization Hub | Network Quick Menu | Battery Quick Menu |
-| :---: | :---: | :---: | :---: |
-| ![Quick Panel](docs/screenshots/dex4u-launcher-quickpanel.jpg) | ![User Hub](docs/screenshots/dex4u-launcher-profile.jpg) | ![Network Menu](docs/screenshots/dex4u-launcher-network.png) | ![Battery Menu](docs/screenshots/dex4u-launcher-battery.png) |
+### Quick Panel & Taskbar Controls
+| Quick Panel & Media Player | Network Quick Menu | Battery Quick Menu |
+| :---: | :---: | :---: |
+| ![Quick Panel](docs/screenshots/dex4u-launcher-quickpanel.jpg) | ![Network Menu](docs/screenshots/dex4u-launcher-network.png) | ![Battery Menu](docs/screenshots/dex4u-launcher-battery.png) |
 
 ---
 
