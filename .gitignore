@@ -1,9 +1,8 @@
 # Build outputs & caches
 bin/
 obj/
-build/
+build/*
 !build/scripts/
-!build/scripts/**
 publish/
 dist/
 release/
