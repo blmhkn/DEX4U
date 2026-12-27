@@ -1,0 +1,114 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Navigation & Shell -->
+    <sys:String x:Key="Nav.Dashboard">Home</sys:String>
+    <sys:String x:Key="Nav.Modes">Modes</sys:String>
+    <sys:String x:Key="Nav.Diagnostics">Diagnostics</sys:String>
+    <sys:String x:Key="Nav.Settings">Settings</sys:String>
+    <sys:String x:Key="Dock.UpdateScrcpy">Update scrcpy</sys:String>
+    <sys:String x:Key="Header.Refresh">Refresh</sys:String>
+    <sys:String x:Key="Header.Stop">Stop</sys:String>
+    <sys:String x:Key="Logs.Copy">Copy</sys:String>
+    <sys:String x:Key="Logs.Clear">Clear</sys:String>
+
+    <!-- Dashboard -->
+    <sys:String x:Key="Dash.NormalMirror">Normal Mirror</sys:String>
+    <sys:String x:Key="Dash.HowItWorks">How It Works?</sys:String>
+    <sys:String x:Key="Dash.Diagnostics">Diagnostics</sys:String>
+    <sys:String x:Key="Dash.Installing">Installing official scrcpy</sys:String>
+    <sys:String x:Key="Dash.MetricDisplay">DISPLAY &amp; SERIAL</sys:String>
+    <sys:String x:Key="Dash.MetricAdb">ADB &amp; SCRCPY</sys:String>
+    <sys:String x:Key="Dash.MetricMode">ACTIVE MODE</sys:String>
+    <sys:String x:Key="Dash.DexProfile">DeX Display Profile</sys:String>
+    <sys:String x:Key="Dash.StartDex">Launch DeX</sys:String>
+
+    <!-- Modes -->
+    <sys:String x:Key="Modes.ShowCommands">Show commands</sys:String>
+    <sys:String x:Key="Modes.Settings">Settings</sys:String>
+    <sys:String x:Key="Modes.Stop">Stop</sys:String>
+    <sys:String x:Key="Modes.Start">Start</sys:String>
+    <sys:String x:Key="Modes.Default">Default</sys:String>
+    <sys:String x:Key="Modes.DexSubtitle">External simulated display • visible on the phone screen</sys:String>
+    <sys:String x:Key="Modes.DexTooltip">Samsung external simulated display. Visible on the phone screen.</sys:String>
+    <sys:String x:Key="Modes.CustomDpi">DPI</sys:String>
+    <sys:String x:Key="Modes.ConsoleScript">Console script (DEX-BASLAT-UYANIK.bat)</sys:String>
+    <sys:String x:Key="Modes.Open">Open</sys:String>
+
+    <!-- Diagnostics -->
+    <sys:String x:Key="Diag.Success">Passed</sys:String>
+    <sys:String x:Key="Diag.Warning">Warning</sys:String>
+    <sys:String x:Key="Diag.Error">Error</sys:String>
+    <sys:String x:Key="Diag.CopyReport">Copy Report</sys:String>
+    <sys:String x:Key="Diag.Run">Run Checks</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Set.LanguageTitle">Language / Dil</sys:String>
+    <sys:String x:Key="Set.LanguageDesc">Auto uses Turkish on Turkish Windows, and English on all other systems.</sys:String>
+    <sys:String x:Key="Set.ThemeTitle">Appearance Theme</sys:String>
+    <sys:String x:Key="Set.ThemeDesc">Applies instantly across the whole app.</sys:String>
+    <sys:String x:Key="Set.DexTitle">DeX Mode Settings</sys:String>
+    <sys:String x:Key="Set.DexDesc">Applies only to Samsung DeX (external simulated display). Syncs with the Modes card.</sys:String>
+    <sys:String x:Key="Set.DexProfile">Display Profile (1–8)</sys:String>
+    <sys:String x:Key="Set.DexProfileHint">720p, 900p, 1080p, 2K, 4K, and UltraWide presets.</sys:String>
+    <sys:String x:Key="Set.DexShortcut">DeX Shortcut Key</sys:String>
+    <sys:String x:Key="Set.DexShortcutHint">Mouse capture and shortcut modifier (default: Left Alt).</sys:String>
+    <sys:String x:Key="Set.DexCustomDpi">Use custom DPI</sys:String>
+    <sys:String x:Key="Set.DexCustomDpiHint">72–1000 range (uses the profile default when disabled).</sys:String>
+    <sys:String x:Key="Set.DisplayTitle">Display &amp; Quality</sys:String>
+    <sys:String x:Key="Set.Resolution">Resolution</sys:String>
+    <sys:String x:Key="Set.ResolutionHint">For Virtual Display and Desktop Mode. DeX uses its own profile.</sys:String>
+    <sys:String x:Key="Set.Dpi">DPI</sys:String>
+    <sys:String x:Key="Set.DpiHint">UI scaling (80–640). For Virtual Display and Desktop Mode.</sys:String>
+    <sys:String x:Key="Set.Bitrate">Video Bitrate</sys:String>
+    <sys:String x:Key="Set.BitrateHint">Controls stream quality (-b). Applies to all modes except Fast Mirror.</sys:String>
+    <sys:String x:Key="Set.StartupTitle">Startup &amp; Control</sys:String>
+    <sys:String x:Key="Set.Shortcut">Shortcut Key</sys:String>
+    <sys:String x:Key="Set.ShortcutHint">For Normal Mirror, Virtual Display, and Desktop Mode only. DeX uses its own key above.</sys:String>
+    <sys:String x:Key="Set.AutoDetect">Auto-detect device</sys:String>
+    <sys:String x:Key="Set.AutoDetectHint">Checks ADB connection automatically every 5 seconds.</sys:String>
+    <sys:String x:Key="Set.AutoInstall">Auto-install latest scrcpy into ./scrcpy/ if missing</sys:String>
+    <sys:String x:Key="Set.AutoInstallHint">Downloads the official GitHub Releases package on startup when ./scrcpy/ is empty.</sys:String>
+    <sys:String x:Key="Set.Retry">Retry on connection error</sys:String>
+    <sys:String x:Key="Set.RetryHint">Waits 3s and retries if scrcpy exits with an error (except DeX mode).</sys:String>
+    <sys:String x:Key="Set.RetryCount">Max retries:</sys:String>
+    <sys:String x:Key="Set.UseBatch">Launch via BAT script (--run)</sys:String>
+    <sys:String x:Key="Set.UseBatchHint">Runs mirroring and experimental modes headlessly via DEX_for_Android_Launcher.bat. DeX uses the built-in engine.</sys:String>
+    <sys:String x:Key="Set.TurnOffScreen">Turn off phone screen during DEX4U Desktop (--turn-screen-off)</sys:String>
+    <sys:String x:Key="Set.TurnOffScreenHint">Keeps the physical phone screen off while using the virtual desktop (Alt+O off, Alt+Shift+O on).</sys:String>
+    <sys:String x:Key="Set.WinTrayTitle">Windows &amp; System Tray</sys:String>
+    <sys:String x:Key="Set.StartWithWindows">Launch DEX4U automatically at Windows startup</sys:String>
+    <sys:String x:Key="Set.StartWithWindowsHint">Adds DEX4U to your current user Windows Run entry (no admin rights needed).</sys:String>
+    <sys:String x:Key="Set.StartMinimized">Start minimized in the system tray at startup</sys:String>
+    <sys:String x:Key="Set.StartMinimizedHint">Starts silently next to the clock without popping up the main window.</sys:String>
+    <sys:String x:Key="Set.CloseToTray">Minimize to system tray when closing (×)</sys:String>
+    <sys:String x:Key="Set.CloseToTrayHint">Keeps DEX4U and active sessions running in the background. Right-click the tray icon to exit.</sys:String>
+    <sys:String x:Key="Set.MinimizeToTray">Hide to system tray when minimized (—)</sys:String>
+    <sys:String x:Key="Set.MinimizeToTrayHint">Moves the window off the taskbar into the notification area.</sys:String>
+    <sys:String x:Key="Set.ConfirmExit">Ask for confirmation before closing an active session</sys:String>
+    <sys:String x:Key="Set.ConfirmExitHint">Prompts before terminating a running scrcpy session on exit.</sys:String>
+    <sys:String x:Key="Set.Defaults">Defaults</sys:String>
+    <sys:String x:Key="Set.Revert">Revert</sys:String>
+    <sys:String x:Key="Set.Save">Save</sys:String>
+    <sys:String x:Key="Set.DefaultsTip">Resets all fields to defaults (not written until you click Save).</sys:String>
+    <sys:String x:Key="Set.RevertTip">Discards unsaved changes.</sys:String>
+    <sys:String x:Key="Set.SaveTip">Validates and writes settings to settings.json.</sys:String>
+
+    <!-- Virtual Display Launcher / APK-XAPK -->
+    <sys:String x:Key="Vd.LauncherTitle">Virtual Display Launcher (--start-app)</sys:String>
+    <sys:String x:Key="Vd.LauncherDesc">Ad-free DEX4U launcher opened inside Virtual Display on devices without Desktop Mode.</sys:String>
+    <sys:String x:Key="Vd.InstallerOnlyTitle">Desktop Launcher Installer</sys:String>
+    <sys:String x:Key="Vd.InstallerOnlyDesc">On Android 10+ devices you can install DEX4U Desktop Launcher or a local .apk / .xapk.</sys:String>
+    <sys:String x:Key="Vd.InstallDex4uLauncher">Install DEX4U Desktop Launcher (Android 10+)</sys:String>
+    <sys:String x:Key="Vd.InstallPkg">Install .apk / .xapk</sys:String>
+    <sys:String x:Key="Vd.InstallApkOnly">Install .apk</sys:String>
+    <sys:String x:Key="Vd.RefreshApps">Scan</sys:String>
+
+    <!-- Developer Card -->
+    <sys:String x:Key="Dev.Title">Developer</sys:String>
+    <sys:String x:Key="Dev.License">Open source • Open for contributions</sys:String>
+    <sys:String x:Key="Dev.OpenGitHub">GitHub</sys:String>
+    <sys:String x:Key="Dev.Email">Email</sys:String>
+
+</ResourceDictionary>

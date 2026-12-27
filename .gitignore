@@ -1,0 +1,51 @@
+# Build outputs & caches
+bin/
+obj/
+build/
+!build/scripts/
+!build/scripts/**
+publish/
+dist/
+release/
+out/
+*.tmp
+*.log
+*.old.*
+scratch*
+
+# User-specific configuration & IDE files
+settings.json
+*.user
+*.suo
+*.sln.docstates
+.vs/
+.vscode/
+.idea/
+
+# Compiled binaries & third-party bundles
+*.exe
+*.dll
+*.pdb
+*.zip
+*.apk
+*.aab
+*.idsig
+scrcpy/
+
+# Signing keys, private sources & secrets (NEVER commit!)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+private-keys/
+src/Android/
+KEYSTORE_BACKUP_PRIVATE.txt
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

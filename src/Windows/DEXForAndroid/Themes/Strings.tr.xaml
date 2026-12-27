@@ -1,0 +1,114 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Navigation & Shell -->
+    <sys:String x:Key="Nav.Dashboard">Ana Sayfa</sys:String>
+    <sys:String x:Key="Nav.Modes">Çalışma Modları</sys:String>
+    <sys:String x:Key="Nav.Diagnostics">Tanılama</sys:String>
+    <sys:String x:Key="Nav.Settings">Ayarlar</sys:String>
+    <sys:String x:Key="Dock.UpdateScrcpy">scrcpy Güncelle</sys:String>
+    <sys:String x:Key="Header.Refresh">Yenile</sys:String>
+    <sys:String x:Key="Header.Stop">Durdur</sys:String>
+    <sys:String x:Key="Logs.Copy">Kopyala</sys:String>
+    <sys:String x:Key="Logs.Clear">Temizle</sys:String>
+
+    <!-- Dashboard -->
+    <sys:String x:Key="Dash.NormalMirror">Normal Yansıtma</sys:String>
+    <sys:String x:Key="Dash.HowItWorks">Nasıl Çalışır?</sys:String>
+    <sys:String x:Key="Dash.Diagnostics">Tanılama</sys:String>
+    <sys:String x:Key="Dash.Installing">Resmî scrcpy kuruluyor</sys:String>
+    <sys:String x:Key="Dash.MetricDisplay">EKRAN &amp; SERİ</sys:String>
+    <sys:String x:Key="Dash.MetricAdb">ADB &amp; SCRCPY</sys:String>
+    <sys:String x:Key="Dash.MetricMode">AKTİF MOD</sys:String>
+    <sys:String x:Key="Dash.DexProfile">DeX Ekran Profili</sys:String>
+    <sys:String x:Key="Dash.StartDex">DeX Başlat</sys:String>
+
+    <!-- Modes -->
+    <sys:String x:Key="Modes.ShowCommands">Komutları göster</sys:String>
+    <sys:String x:Key="Modes.Settings">Ayarlar</sys:String>
+    <sys:String x:Key="Modes.Stop">Durdur</sys:String>
+    <sys:String x:Key="Modes.Start">Başlat</sys:String>
+    <sys:String x:Key="Modes.Default">Varsayılan</sys:String>
+    <sys:String x:Key="Modes.DexSubtitle">Harici simüle ekran • telefon ekranında simüle ekran görünür</sys:String>
+    <sys:String x:Key="Modes.DexTooltip">Samsung harici simüle ekranı. Telefon ekranında simüle ekran görünür.</sys:String>
+    <sys:String x:Key="Modes.CustomDpi">DPI</sys:String>
+    <sys:String x:Key="Modes.ConsoleScript">Konsol betiği (DEX-BASLAT-UYANIK.bat)</sys:String>
+    <sys:String x:Key="Modes.Open">Aç</sys:String>
+
+    <!-- Diagnostics -->
+    <sys:String x:Key="Diag.Success">Başarılı</sys:String>
+    <sys:String x:Key="Diag.Warning">Uyarı</sys:String>
+    <sys:String x:Key="Diag.Error">Hata</sys:String>
+    <sys:String x:Key="Diag.CopyReport">Raporu Kopyala</sys:String>
+    <sys:String x:Key="Diag.Run">Çalıştır</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Set.LanguageTitle">Dil / Language</sys:String>
+    <sys:String x:Key="Set.LanguageDesc">Otomatik mod Windows dili Türkçeyse Türkçe, diğer dillerde İngilizce açılır.</sys:String>
+    <sys:String x:Key="Set.ThemeTitle">Görünüm Teması</sys:String>
+    <sys:String x:Key="Set.ThemeDesc">Tüm uygulamaya anında uygulanır.</sys:String>
+    <sys:String x:Key="Set.DexTitle">DeX Mod Ayarları</sys:String>
+    <sys:String x:Key="Set.DexDesc">Yalnızca Samsung DeX (harici simüle ekran) modu içindir. Çalışma Modları kartıyla eşzamanlı çalışır.</sys:String>
+    <sys:String x:Key="Set.DexProfile">Ekran Profili (1–8)</sys:String>
+    <sys:String x:Key="Set.DexProfileHint">720p, 900p, 1080p, 2K, 4K ve UltraWide hazır profiller.</sys:String>
+    <sys:String x:Key="Set.DexShortcut">DeX Kısayol Tuşu</sys:String>
+    <sys:String x:Key="Set.DexShortcutHint">Fare yakalama ve kısayol modu (varsayılan: Sol Alt).</sys:String>
+    <sys:String x:Key="Set.DexCustomDpi">Özel DPI kullan</sys:String>
+    <sys:String x:Key="Set.DexCustomDpiHint">72–1000 arası (kapalıysa profilin varsayılan DPI değeri kullanılır).</sys:String>
+    <sys:String x:Key="Set.DisplayTitle">Ekran ve Görüntü</sys:String>
+    <sys:String x:Key="Set.Resolution">Çözünürlük</sys:String>
+    <sys:String x:Key="Set.ResolutionHint">Sanal Ekran ve Desktop Mode içindir. DeX kendi profilini kullanır.</sys:String>
+    <sys:String x:Key="Set.Dpi">DPI</sys:String>
+    <sys:String x:Key="Set.DpiHint">Yazı/simge ölçeği (80–640). Sanal Ekran ve Desktop Mode içindir.</sys:String>
+    <sys:String x:Key="Set.Bitrate">Video Bitrate</sys:String>
+    <sys:String x:Key="Set.BitrateHint">Görüntü kalitesini (-b) belirler. Hızlı Yansıtma hariç tüm modlarda geçerlidir.</sys:String>
+    <sys:String x:Key="Set.StartupTitle">Başlatma ve Kontrol</sys:String>
+    <sys:String x:Key="Set.Shortcut">Kısayol Tuşu</sys:String>
+    <sys:String x:Key="Set.ShortcutHint">Sadece Normal Yansıtma, Sanal Ekran ve Desktop Mode içindir. DeX yukarıdaki kendi tuşunu kullanır.</sys:String>
+    <sys:String x:Key="Set.AutoDetect">Otomatik cihaz algılama</sys:String>
+    <sys:String x:Key="Set.AutoDetectHint">Her 5 saniyede bir ADB bağlantısını otomatik kontrol eder.</sys:String>
+    <sys:String x:Key="Set.AutoInstall">Eksikse güncel scrcpy'yi ./scrcpy/ klasörüne otomatik kur</sys:String>
+    <sys:String x:Key="Set.AutoInstallHint">Açılışta yerel ./scrcpy/ klasörü boşsa resmî GitHub Releases paketini indirir.</sys:String>
+    <sys:String x:Key="Set.Retry">Bağlantı hatasında yeniden dene</sys:String>
+    <sys:String x:Key="Set.RetryHint">scrcpy hata verirse 3 sn bekleyip tekrar dener (DeX modu hariç).</sys:String>
+    <sys:String x:Key="Set.RetryCount">Tekrar sayısı:</sys:String>
+    <sys:String x:Key="Set.UseBatch">BAT başlatıcısını (--run) kullan</sys:String>
+    <sys:String x:Key="Set.UseBatchHint">Yansıtma ve deneysel modları DEX_for_Android_Launcher.bat ile menüsüz başlatır. DeX yerel motorla çalışır.</sys:String>
+    <sys:String x:Key="Set.TurnOffScreen">DEX4U Desktop oturumunda telefon ekranını kapat (--turn-screen-off)</sys:String>
+    <sys:String x:Key="Set.TurnOffScreenHint">Fiziksel telefon ekranını siyah/kapalı tutarak sanal masaüstünü kullanmanızı sağlar (Alt+O kapatır, Alt+Shift+O açar).</sys:String>
+    <sys:String x:Key="Set.WinTrayTitle">Windows ve Sistem Tepsisi</sys:String>
+    <sys:String x:Key="Set.StartWithWindows">Windows başlangıcında DEX4U'yu otomatik başlat</sys:String>
+    <sys:String x:Key="Set.StartWithWindowsHint">Bilgisayar açıldığında DEX4U otomatik başlar (yönetici izni gerekmez).</sys:String>
+    <sys:String x:Key="Set.StartMinimized">Windows başlangıcında sistem tepsisinde gizli açıl</sys:String>
+    <sys:String x:Key="Set.StartMinimizedHint">Otomatik açılışta pencere göstermeden doğrudan saatin yanındaki tepsiye yerleşir.</sys:String>
+    <sys:String x:Key="Set.CloseToTray">Kapatma düğmesine (×) basınca sistem tepsisine küçült</sys:String>
+    <sys:String x:Key="Set.CloseToTrayHint">Uygulama kapanmaz, arka planda ve çalışan oturumlarla tepside bekler. Gerçek çıkış için tepsi simgesine sağ tıklayın.</sys:String>
+    <sys:String x:Key="Set.MinimizeToTray">Simge durumuna küçültülünce (—) sistem tepsisine gizle</sys:String>
+    <sys:String x:Key="Set.MinimizeToTrayHint">Görev çubuğu yerine yalnızca sistem tepsisinde görünür.</sys:String>
+    <sys:String x:Key="Set.ConfirmExit">Aktif oturum varken çıkışta onay sor</sys:String>
+    <sys:String x:Key="Set.ConfirmExitHint">Çalışan scrcpy oturumu varsa kapatmadan önce onay penceresi gösterir.</sys:String>
+    <sys:String x:Key="Set.Defaults">Varsayılanlar</sys:String>
+    <sys:String x:Key="Set.Revert">Geri Al</sys:String>
+    <sys:String x:Key="Set.Save">Kaydet</sys:String>
+    <sys:String x:Key="Set.DefaultsTip">Tüm alanları ilk değerlere sıfırlar (Kaydet'e basana kadar yazılmaz).</sys:String>
+    <sys:String x:Key="Set.RevertTip">Kaydedilmemiş değişiklikleri iptal eder.</sys:String>
+    <sys:String x:Key="Set.SaveTip">Ayarları doğrular ve settings.json dosyasına yazar.</sys:String>
+
+    <!-- Virtual Display Launcher / APK-XAPK -->
+    <sys:String x:Key="Vd.LauncherTitle">Sanal Ekran Başlatıcı (--start-app)</sys:String>
+    <sys:String x:Key="Vd.LauncherDesc">Desktop Mode olmayan cihazlarda sanal ekranda açılacak reklamsız DEX4U başlatıcı.</sys:String>
+    <sys:String x:Key="Vd.InstallerOnlyTitle">Masaüstü Başlatıcı Kurulumu</sys:String>
+    <sys:String x:Key="Vd.InstallerOnlyDesc">Android 10+ cihazlarda DEX4U Desktop Launcher veya yerel .apk / .xapk kurabilirsiniz.</sys:String>
+    <sys:String x:Key="Vd.InstallDex4uLauncher">DEX4U Desktop Launcher Kur (Android 10+)</sys:String>
+    <sys:String x:Key="Vd.InstallPkg">.apk / .xapk Kur</sys:String>
+    <sys:String x:Key="Vd.InstallApkOnly">.apk Kur</sys:String>
+    <sys:String x:Key="Vd.RefreshApps">Tara</sys:String>
+
+    <!-- Developer Card -->
+    <sys:String x:Key="Dev.Title">Geliştirici</sys:String>
+    <sys:String x:Key="Dev.License">Açık kaynak • Geliştirilmeye açık</sys:String>
+    <sys:String x:Key="Dev.OpenGitHub">GitHub</sys:String>
+    <sys:String x:Key="Dev.Email">E-posta</sys:String>
+
+</ResourceDictionary>

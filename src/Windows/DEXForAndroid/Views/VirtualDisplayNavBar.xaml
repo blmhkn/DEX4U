@@ -1,0 +1,341 @@
+<Window x:Class="DEXForAndroid.Views.VirtualDisplayNavBar"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DEX4U Titlebar Controls"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight">
+    <Window.Resources>
+        <Style x:Key="TitleIconBtn" TargetType="Button">
+            <Setter Property="Background" Value="#2D2D36" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Width" Value="28" />
+            <Setter Property="Height" Value="22" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#424252" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#545468" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TitleAccentIconBtn" TargetType="Button">
+            <Setter Property="Background" Value="#F97316" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="22" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#EA580C" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#C2410C" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PopupAppRowBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="9">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#24FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#36FFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PopupActionBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#26FFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CloseRowBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#33EF4444" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PopupFooterBtn" TargetType="Button">
+            <Setter Property="Background" Value="#1EFFFFFF" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="9">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#2EFFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PopupFooterDangerBtn" TargetType="Button">
+            <Setter Property="Background" Value="#22EF4444" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="9">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#3BEF4444" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel>
+        <!-- Pinned icon-only control strip anchored to scrcpy window bar (Back, Home, Recents, Fullscreen, BottomBar toggle) -->
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+            <Button x:Name="BackBtn"
+                    Style="{StaticResource TitleIconBtn}"
+                    Click="OnBackClick"
+                    Margin="0,0,3,0"
+                    ToolTip="Geri">
+                <TextBlock Text="&#x25C0;" FontSize="10.5" Foreground="#F8FAFC" />
+            </Button>
+
+            <Button x:Name="HomeBtn"
+                    Style="{StaticResource TitleAccentIconBtn}"
+                    Click="OnHomeClick"
+                    Margin="0,0,3,0"
+                    ToolTip="Uygulamalar / Ana Ekran">
+                <TextBlock Text="&#x2302;" FontSize="13" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,-1,0,0" />
+            </Button>
+
+            <Button x:Name="RecentsBtn"
+                    Style="{StaticResource TitleIconBtn}"
+                    Click="OnRecentsClick"
+                    Margin="0,0,3,0"
+                    ToolTip="Etkinlikler">
+                <TextBlock Text="&#x25A2;" FontSize="11.5" Foreground="#F8FAFC" />
+            </Button>
+
+            <Button x:Name="FullscreenBtn"
+                    Style="{StaticResource TitleIconBtn}"
+                    Click="OnFullscreenClick"
+                    Margin="0,0,4,0"
+                    ToolTip="Tam Ekran">
+                <TextBlock x:Name="FullscreenGlyph" Text="&#x26F6;" FontSize="11.5" Foreground="#F8FAFC" />
+            </Button>
+
+            <Button x:Name="ToggleBottomBarBtn"
+                    Style="{StaticResource TitleIconBtn}"
+                    Click="OnToggleBottomBarClick"
+                    Visibility="Collapsed"
+                    ToolTip="Alt çubuğu gizle">
+                <Path x:Name="ToggleBottomBarIcon"
+                      Data="M2,12 C4.8,7.2 8.1,5 12,5 C15.9,5 19.2,7.2 22,12 C19.2,16.8 15.9,19 12,19 C8.1,19 4.8,16.8 2,12 Z M12,9 A3,3 0 1 0 12,15 A3,3 0 1 0 12,9 Z"
+                      Stroke="#F8FAFC"
+                      StrokeThickness="1.85"
+                      StrokeStartLineCap="Round"
+                      StrokeEndLineCap="Round"
+                      StrokeLineJoin="Round"
+                      Width="14"
+                      Height="14"
+                      Stretch="Uniform"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center" />
+            </Button>
+        </StackPanel>
+
+        <!-- Clean flat drop-down panel for opened apps / activities -->
+        <Border x:Name="RecentsPopup"
+                Visibility="Collapsed"
+                Background="#F5181B22"
+                BorderBrush="#2EFFFFFF"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="12"
+                Margin="0,8,0,0"
+                MinWidth="300"
+                MaxWidth="360">
+            <StackPanel>
+                <Grid Margin="4,0,4,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="RecentsTitle"
+                               Grid.Column="0"
+                               Text="Etkinlikler"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="#F8FAFC"
+                               VerticalAlignment="Center" />
+                    <Border x:Name="RecentsCountBadge"
+                            Grid.Column="1"
+                            Background="#24FFFFFF"
+                            CornerRadius="8"
+                            Padding="8,2"
+                            Visibility="Collapsed">
+                        <TextBlock x:Name="RecentsCountText"
+                                   Text="0"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#CBD5E1" />
+                    </Border>
+                </Grid>
+
+                <ItemsControl x:Name="RecentsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="4" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="2" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0"
+                                        Style="{StaticResource PopupAppRowBtn}"
+                                        Tag="{Binding Component}"
+                                        Click="OnRecentAppClick">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+                                        <Border Width="6" Height="6" CornerRadius="3" Background="#F97316" Margin="0,0,10,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Label}" FontSize="12.5" FontWeight="Medium" Foreground="#F1F5F9" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Grid.Column="2"
+                                        Style="{StaticResource PopupActionBtn}"
+                                        Tag="{Binding Component}"
+                                        Click="OnHideRecentAppClick"
+                                        ToolTip="Gizle">
+                                    <TextBlock Text="&#x2212;" FontSize="14" FontWeight="Bold" Foreground="#CBD5E1" Margin="0,-2,0,0" />
+                                </Button>
+                                <Button Grid.Column="4"
+                                        Style="{StaticResource CloseRowBtn}"
+                                        Tag="{Binding Component}"
+                                        Click="OnKillRecentAppClick"
+                                        ToolTip="Sonlandır">
+                                    <TextBlock Text="&#x2715;" FontSize="11.5" FontWeight="Bold" Foreground="#F87171" />
+                                </Button>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock x:Name="EmptyRecentsText"
+                           Text="Henüz açık uygulama yok"
+                           FontSize="12"
+                           Foreground="#94A3B8"
+                           HorizontalAlignment="Center"
+                           Margin="0,14,0,14" />
+
+                <Border x:Name="RecentsFooterSep"
+                        Height="1"
+                        Background="#22FFFFFF"
+                        Margin="0,6,0,10"
+                        Visibility="Collapsed" />
+
+                <Grid x:Name="RecentsFooter" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="HideAllBtn"
+                            Grid.Column="0"
+                            Style="{StaticResource PopupFooterBtn}"
+                            Click="OnHideAllClick">
+                        <TextBlock x:Name="HideAllLabel" Text="Tümünü Gizle" FontSize="11.5" FontWeight="SemiBold" Foreground="#E2E8F0" />
+                    </Button>
+                    <Button x:Name="CloseAllBtn"
+                            Grid.Column="2"
+                            Style="{StaticResource PopupFooterDangerBtn}"
+                            Click="OnKillAllClick">
+                        <TextBlock x:Name="CloseAllLabel" Text="Tümünü Sonlandır" FontSize="11.5" FontWeight="SemiBold" Foreground="#FCA5A5" />
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Window>

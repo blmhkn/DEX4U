@@ -1,0 +1,296 @@
+<UserControl x:Class="DEXForAndroid.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <!-- Developer / Open Source Card -->
+        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10" Padding="16,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Circular Developer Avatar -->
+                <Border Grid.Column="0" Width="62" Height="62" CornerRadius="31" Margin="0,0,14,0" VerticalAlignment="Center">
+                    <Border.Background>
+                        <ImageBrush ImageSource="pack://application:,,,/DEX4U;component/Assets/developer.png" Stretch="UniformToFill" />
+                    </Border.Background>
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                        <TextBlock Text="Hakan Bilim" FontSize="15.5" FontWeight="Bold" VerticalAlignment="Center" />
+                        <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="6" Padding="7,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="@blmhkn" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentTextBrush}" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Text="hknblm.works@gmail.com" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Text="{DynamicResource Dev.License}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource SecondaryButton}" Content="{DynamicResource Dev.Email}"
+                            Command="{Binding OpenEmailCommand}" Margin="0,0,6,0" Padding="12,6" FontSize="11.5"
+                            ToolTip="hknblm.works@gmail.com" />
+                    <Button Style="{StaticResource PrimaryButton}" Content="{DynamicResource Dev.OpenGitHub}"
+                            Command="{Binding OpenGitHubCommand}" Padding="13,6" FontSize="11.5"
+                            ToolTip="https://github.com/blmhkn" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Language & Appearance -->
+        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10" Padding="16,13">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="{DynamicResource Set.LanguageTitle}" FontSize="12.5" FontWeight="Bold" Margin="0,0,0,4" />
+                    <ComboBox ItemsSource="{Binding LanguageOptions}"
+                              DisplayMemberPath="Label"
+                              SelectedValuePath="Value"
+                              SelectedValue="{Binding Language, Mode=TwoWay}" />
+                    <TextBlock Text="{DynamicResource Set.LanguageDesc}" FontSize="10.5"
+                               Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="{DynamicResource Set.ThemeTitle}" FontSize="12.5" FontWeight="Bold" Margin="0,0,0,4" />
+                    <ComboBox ItemsSource="{Binding ThemeOptions}"
+                              DisplayMemberPath="Label"
+                              SelectedValuePath="Value"
+                              SelectedValue="{Binding Theme, Mode=TwoWay}" />
+                    <TextBlock Text="{DynamicResource Set.ThemeDesc}" FontSize="10.5"
+                               Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- DeX Mod Ayarları -->
+        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10" Padding="16,14">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource Set.DexTitle}" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,3" />
+                <TextBlock Text="{DynamicResource Set.DexDesc}"
+                           FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,10" TextWrapping="Wrap" />
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.8*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="1.2*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="{DynamicResource Set.DexProfile}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <ComboBox ItemsSource="{Binding OverlayProfiles}"
+                                  DisplayMemberPath="DisplayLabel"
+                                  SelectedValuePath="Id"
+                                  SelectedValue="{Binding OverlayProfileId, Mode=TwoWay}" />
+                        <TextBlock Text="{DynamicResource Set.DexProfileHint}"
+                                   FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="{DynamicResource Set.DexShortcut}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <ComboBox ItemsSource="{Binding ShortcutOptions}"
+                                  DisplayMemberPath="Label"
+                                  SelectedValuePath="Value"
+                                  SelectedValue="{Binding OverlayShortcutMod, Mode=TwoWay}" />
+                        <TextBlock Text="{DynamicResource Set.DexShortcutHint}"
+                                   FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <CheckBox Content="{DynamicResource Set.DexCustomDpi}" IsChecked="{Binding OverlayUseCustomDpi, Mode=TwoWay}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <TextBox Text="{Binding OverlayCustomDpi, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                             IsEnabled="{Binding OverlayUseCustomDpi}"
+                             Width="86" Height="32" Padding="8,5" VerticalContentAlignment="Center" />
+                    <TextBlock Text="{DynamicResource Set.DexCustomDpiHint}"
+                               FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Display & Quality -->
+        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10" Padding="16,14">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource Set.DisplayTitle}" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,10" />
+
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="{DynamicResource Set.Resolution}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <ComboBox ItemsSource="{Binding ResolutionPresets}"
+                                  Text="{Binding Resolution, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                  IsEditable="True" />
+                        <TextBlock Text="{DynamicResource Set.ResolutionHint}"
+                                   FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="{DynamicResource Set.Dpi}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <ComboBox ItemsSource="{Binding DpiPresets}"
+                                  Text="{Binding Dpi, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                  IsEditable="True" />
+                        <TextBlock Text="{DynamicResource Set.DpiHint}"
+                                   FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="{DynamicResource Set.Bitrate}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,5" />
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton Content="5 Mbps" Margin="0,0,22,0"
+                                 GroupName="BitrateGroup" Cursor="Hand"
+                                 Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5"
+                                 IsChecked="{Binding BitrateMbps, Mode=TwoWay, Converter={StaticResource IntEq}, ConverterParameter=5}" />
+                    <RadioButton Content="10 Mbps" Margin="0,0,22,0"
+                                 GroupName="BitrateGroup" Cursor="Hand"
+                                 Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5"
+                                 IsChecked="{Binding BitrateMbps, Mode=TwoWay, Converter={StaticResource IntEq}, ConverterParameter=10}" />
+                    <RadioButton Content="16 Mbps"
+                                 GroupName="BitrateGroup" Cursor="Hand"
+                                 Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12.5"
+                                 IsChecked="{Binding BitrateMbps, Mode=TwoWay, Converter={StaticResource IntEq}, ConverterParameter=16}" />
+                </StackPanel>
+                <TextBlock Text="{DynamicResource Set.BitrateHint}"
+                           FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Startup & Control -->
+        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10" Padding="16,14">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource Set.StartupTitle}" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,10" />
+
+                <StackPanel Margin="0,0,0,12">
+                    <TextBlock Text="{DynamicResource Set.Shortcut}" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                    <ComboBox ItemsSource="{Binding ShortcutOptions}"
+                              DisplayMemberPath="Label"
+                              SelectedValuePath="Value"
+                              SelectedValue="{Binding ShortcutMod, Mode=TwoWay}" />
+                    <TextBlock Text="{DynamicResource Set.ShortcutHint}"
+                               FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <CheckBox Content="{DynamicResource Set.AutoDetect}"
+                          IsChecked="{Binding AutoDetectDevice, Mode=TwoWay}" />
+                <TextBlock Text="{DynamicResource Set.AutoDetectHint}"
+                           FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="28,2,0,9" />
+
+                <CheckBox Content="{DynamicResource Set.AutoInstall}"
+                          IsChecked="{Binding AutoInstallScrcpyIfMissing, Mode=TwoWay}" />
+                <TextBlock Text="{DynamicResource Set.AutoInstallHint}"
+                           FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="28,2,0,9" />
+
+                <CheckBox Content="{DynamicResource Set.Retry}"
+                          IsChecked="{Binding RetryOnConnectionError, Mode=TwoWay}" />
+                <TextBlock Text="{DynamicResource Set.RetryHint}"
+                           FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="28,2,0,6" />
+
+                <StackPanel Orientation="Horizontal" Margin="28,0,0,9"
+                            IsEnabled="{Binding RetryOnConnectionError}">
+                    <TextBlock Text="{DynamicResource Set.RetryCount}" FontSize="11.5"
+                               Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ComboBox ItemsSource="{Binding RetryCountOptions}"
+                              SelectedItem="{Binding MaxRetryCount, Mode=TwoWay}"
+                              Width="72" Height="30" />
+                </StackPanel>
+
+                <CheckBox Content="{DynamicResource Set.UseBatch}"
+                          IsChecked="{Binding LaunchViaBatch, Mode=TwoWay}" />
+                <TextBlock Text="{DynamicResource Set.UseBatchHint}"
+                           FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="28,2,0,9" TextWrapping="Wrap" />
+
+                <CheckBox Content="{DynamicResource Set.TurnOffScreen}"
+                          IsChecked="{Binding TurnOffPhoneScreen, Mode=TwoWay}" />
+                <TextBlock Text="{DynamicResource Set.TurnOffScreenHint}"
+                           FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="28,2,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <!-- Windows & System Tray -->
+        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10" Padding="16,14">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource Set.WinTrayTitle}" FontSize="13.5" FontWeight="Bold" Margin="0,0,0,10" />
+
+                <CheckBox Content="{DynamicResource Set.StartWithWindows}"
+                          IsChecked="{Binding StartWithWindows, Mode=TwoWay}" />
+                <TextBlock Text="{DynamicResource Set.StartWithWindowsHint}"
+                           FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="28,2,0,9" TextWrapping="Wrap" />
+
+                <CheckBox Content="{DynamicResource Set.StartMinimized}"
+                          Margin="24,0,0,0"
+                          IsEnabled="{Binding StartWithWindows}"
+                          IsChecked="{Binding StartMinimizedToTray, Mode=TwoWay}" />
+                <TextBlock Text="{DynamicResource Set.StartMinimizedHint}"
+                           FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="52,2,0,9" TextWrapping="Wrap" />
+
+                <CheckBox Content="{DynamicResource Set.CloseToTray}"
+                          IsChecked="{Binding MinimizeToTrayOnClose, Mode=TwoWay}" />
+                <TextBlock Text="{DynamicResource Set.CloseToTrayHint}"
+                           FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="28,2,0,9" TextWrapping="Wrap" />
+
+                <CheckBox Content="{DynamicResource Set.MinimizeToTray}"
+                          IsChecked="{Binding MinimizeToTrayOnMinimize, Mode=TwoWay}" />
+                <TextBlock Text="{DynamicResource Set.MinimizeToTrayHint}"
+                           FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="28,2,0,9" TextWrapping="Wrap" />
+
+                <CheckBox Content="{DynamicResource Set.ConfirmExit}"
+                          IsChecked="{Binding ConfirmBeforeExit, Mode=TwoWay}" />
+                <TextBlock Text="{DynamicResource Set.ConfirmExitHint}"
+                           FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="28,2,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <!-- Save Bar -->
+        <Border Style="{StaticResource CardBorder}" Padding="14,11">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,0">
+                    <TextBlock Text="{Binding StatusMessage}" FontSize="12" FontWeight="SemiBold"
+                               Visibility="{Binding StatusMessage, Converter={StaticResource NotEmptyToVis}}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasError}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Text="{Binding SettingsFilePath, StringFormat='settings.json: {0}'}"
+                               FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource SecondaryButton}" Content="{DynamicResource Set.Defaults}"
+                            Command="{Binding ResetDefaultsCommand}" Margin="0,0,6,0" Padding="12,6" FontSize="11.5"
+                            ToolTip="{DynamicResource Set.DefaultsTip}" />
+                    <Button Style="{StaticResource SecondaryButton}" Content="{DynamicResource Set.Revert}"
+                            Command="{Binding RevertCommand}" Margin="0,0,6,0" Padding="12,6" FontSize="11.5"
+                            ToolTip="{DynamicResource Set.RevertTip}" />
+                    <Button Style="{StaticResource PrimaryButton}" Content="{DynamicResource Set.Save}"
+                            Command="{Binding SaveCommand}" Padding="16,6" FontSize="11.5"
+                            ToolTip="{DynamicResource Set.SaveTip}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>
