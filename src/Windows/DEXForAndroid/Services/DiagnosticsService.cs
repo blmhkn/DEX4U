@@ -37,24 +37,18 @@ public sealed class DiagnosticsService
     {
         var items = new List<DiagnosticItem>();
 
-        // 1. Launcher BAT check
-        items.Add(env.BatchExists
-            ? new DiagnosticItem
+        // 1. Optional launcher BAT (only reported when present; not required for direct scrcpy launch)
+        if (env.BatchExists)
+        {
+            items.Add(new DiagnosticItem
             {
                 Category = "Başlatıcı",
                 Name = "DEX_for_Android_Launcher.bat",
                 Status = DiagnosticStatus.Success,
                 Summary = "BAT dosyası bulundu",
                 Detail = env.BatchFilePath
-            }
-            : new DiagnosticItem
-            {
-                Category = "Başlatıcı",
-                Name = "DEX_for_Android_Launcher.bat",
-                Status = DiagnosticStatus.Warning,
-                Summary = "BAT dosyası EXE klasöründe yok",
-                Detail = $"Beklenen konum: {env.BatchFilePath}. Doğrudan scrcpy başlatma çalışır ancak BAT uyumlu başlatma için dosyayı EXE ile aynı klasöre koyun."
             });
+        }
 
         // 2. scrcpy.exe check
         if (string.IsNullOrWhiteSpace(env.ScrcpyExePath))

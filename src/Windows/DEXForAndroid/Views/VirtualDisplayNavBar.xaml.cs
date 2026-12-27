@@ -97,6 +97,7 @@ public partial class VirtualDisplayNavBar : Window
     [DllImport("user32.dll")]
     private static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
 
+    private const uint EVENT_SYSTEM_FOREGROUND = 0x0003;
     private const uint EVENT_SYSTEM_MOVESIZESTART = 0x000A;
     private const uint EVENT_SYSTEM_MOVESIZEEND = 0x000B;
     private const uint EVENT_OBJECT_LOCATIONCHANGE = 0x800B;
@@ -145,6 +146,7 @@ public partial class VirtualDisplayNavBar : Window
     private uint _scrcpyPid;
     private IntPtr _locationHook;
     private IntPtr _moveHook;
+    private IntPtr _fgHook;
     private int _lastX = int.MinValue;
     private int _lastY = int.MinValue;
     private bool _lastIsFullscreen;
@@ -354,6 +356,15 @@ public partial class VirtualDisplayNavBar : Window
             pid,
             0,
             WINEVENT_OUTOFCONTEXT);
+
+        _fgHook = SetWinEventHook(
+            EVENT_SYSTEM_FOREGROUND,
+            EVENT_SYSTEM_FOREGROUND,
+            IntPtr.Zero,
+            _winEventProc,
+            0,
+            0,
+            WINEVENT_OUTOFCONTEXT);
     }
 
     private void DetachHooks()
@@ -368,10 +379,20 @@ public partial class VirtualDisplayNavBar : Window
             UnhookWinEvent(_moveHook);
             _moveHook = IntPtr.Zero;
         }
+        if (_fgHook != IntPtr.Zero)
+        {
+            UnhookWinEvent(_fgHook);
+            _fgHook = IntPtr.Zero;
+        }
     }
 
     private void OnScrcpyWinEvent(IntPtr hWinEventHook, uint eventType, IntPtr hwnd, int idObject, int idChild, uint dwEventThread, uint dwmsEventTime)
     {
+        if (eventType == EVENT_SYSTEM_FOREGROUND)
+        {
+            SyncPosition(force: true);
+            return;
+        }
         if (hwnd != _scrcpyHwnd || idObject != 0)
             return;
 

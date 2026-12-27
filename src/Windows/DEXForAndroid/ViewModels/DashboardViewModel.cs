@@ -57,8 +57,6 @@ public sealed class DashboardViewModel : ViewModelBase
         get
         {
             var issues = new List<string>();
-            if (!_main.EnvironmentPaths.BatchExists)
-                issues.Add("DEX_for_Android_Launcher.bat");
             if (!_main.HasLocalScrcpy)
             {
                 if (string.IsNullOrWhiteSpace(_main.EnvironmentPaths.ScrcpyExePath))

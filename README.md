@@ -25,16 +25,7 @@ Download each package independently from the [GitHub Releases (`v1.2.0`)](https:
 
 ## Screenshots
 
-### DEX4U Desktop (Windows Control Center)
-![DEX4U Desktop Dashboard](docs/screenshots/dex4u-desktop.jpg)
-
-### DEX4U Launcher — Start Menu (Category View) & Taskbar
-![DEX4U Launcher Start Menu](docs/screenshots/dex4u-launcher-start.jpg)
-
-### Quick Panel & Taskbar Controls
-| Quick Panel & Media Player | Network Quick Menu | Battery Quick Menu |
-| :---: | :---: | :---: |
-| ![Quick Panel](docs/screenshots/dex4u-launcher-quickpanel.jpg) | ![Network Menu](docs/screenshots/dex4u-launcher-network.png) | ![Battery Menu](docs/screenshots/dex4u-launcher-battery.png) |
+![DEX4U Product Showcase](docs/screenshots/dex4u-showcase.jpg)
 
 ---
 

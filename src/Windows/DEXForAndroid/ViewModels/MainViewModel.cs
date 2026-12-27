@@ -600,7 +600,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
 
             if (!silent)
             {
-                Log.Info("Ortam", $"scrcpy: {capsTask.Result.Version} ({env.ScrcpySourceLabel}) | BAT: {(env.BatchExists ? "Var" : "Yok")} | Cihaz: {deviceTask.Result.ConnectionLabel} | Önerilen: Mod {RecommendedModeId}");
+                Log.Info("Ortam", $"scrcpy: {capsTask.Result.Version} ({env.ScrcpySourceLabel}) | Cihaz: {deviceTask.Result.ConnectionLabel} | Önerilen: Mod {RecommendedModeId}");
             }
         }
         catch (Exception ex)
@@ -708,7 +708,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
 
         if (!env.BatchExists && string.IsNullOrWhiteSpace(env.ScrcpyExePath))
         {
-            Log.Error("Başlatma", "Ne DEX_for_Android_Launcher.bat ne de scrcpy.exe bulundu. Lütfen çalışma klasörünü kontrol edin.");
+            Log.Error("Başlatma", "scrcpy.exe bulunamadı. Lütfen scrcpy kurun veya ./scrcpy/ klasörünü kontrol edin.");
             SessionStatusText = "Eksik dosyalar";
             return;
         }
