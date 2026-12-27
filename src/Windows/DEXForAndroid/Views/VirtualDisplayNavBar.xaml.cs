@@ -106,6 +106,16 @@ public partial class VirtualDisplayNavBar : Window
     private const uint SWP_NOACTIVATE = 0x0010;
     private const uint SWP_SHOWWINDOW = 0x0040;
     private const uint SWP_HIDEWINDOW = 0x0080;
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
+
+    [DllImport("user32.dll", EntryPoint = "GetWindowLongW")]
+    private static extern int GetWindowLong(IntPtr hWnd, int nIndex);
+
+    private const uint GW_HWNDPREV = 3;
+    private const int GWL_EXSTYLE = -20;
+    private const int WS_EX_TOPMOST = 0x00000008;
+
     private static readonly IntPtr HWND_TOPMOST = new(-1);
     private static readonly IntPtr HWND_NOTOPMOST = new(-2);
 
@@ -449,22 +459,55 @@ public partial class VirtualDisplayNavBar : Window
         var pxY = Math.Max(0, rect.Top + (int)Math.Round((isFullscreen ? 12 : 5) * scaleY));
 
         var fg = GetForegroundWindow();
-        var zTarget = (fg == _scrcpyHwnd || fg == _selfHwnd || RecentsPopup.Visibility == Visibility.Visible || IsOwnOrScrcpyWindow(fg))
-            ? HWND_TOPMOST
-            : HWND_NOTOPMOST;
+        var forceTopmost = fg == _scrcpyHwnd || fg == _selfHwnd || RecentsPopup.Visibility == Visibility.Visible;
 
         // Always keep buttons on top in fullscreen while DEX4U/scrcpy is active, re-asserting topmost
-        // so clicking the floating bottom bar or SDL redraws can never bury the controls.
+        // so clicking the floating bottom bar or SDL redraws can never bury the controls; drop behind
+        // foreground Window-mode apps (e.g. Files) and other windows so we never clip their content.
         if (!force && pxX == _lastX && pxY == _lastY)
         {
-            SetWindowPos(_selfHwnd, zTarget, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE_FLAG | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+            ApplyOverlayZOrder(_selfHwnd, _scrcpyHwnd, forceTopmost);
             return;
         }
 
         _lastX = pxX;
         _lastY = pxY;
         // Single atomic OS call moves X and Y together in one compositor frame (no WPF Left/Top split tearing!)
-        SetWindowPos(_selfHwnd, zTarget, pxX, pxY, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        SetWindowPos(_selfHwnd, IntPtr.Zero, pxX, pxY, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        ApplyOverlayZOrder(_selfHwnd, _scrcpyHwnd, forceTopmost);
+    }
+
+    internal static void ApplyOverlayZOrder(IntPtr overlayHwnd, IntPtr targetScrcpyHwnd, bool forceTopmost)
+    {
+        if (overlayHwnd == IntPtr.Zero || targetScrcpyHwnd == IntPtr.Zero)
+            return;
+
+        if (forceTopmost)
+        {
+            SetWindowPos(overlayHwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE_FLAG | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+            return;
+        }
+
+        // Demote from topmost when a separate Window-mode app (e.g. Files), DEX4U dashboard,
+        // or another Windows window is in the foreground so the overlay never clips its bottom/content.
+        var isTopmost = (GetWindowLong(overlayHwnd, GWL_EXSTYLE) & WS_EX_TOPMOST) != 0;
+        if (isTopmost)
+            SetWindowPos(overlayHwnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE_FLAG | SWP_NOACTIVATE);
+
+        // Keep the overlay tucked directly above the main scrcpy window inside the non-topmost band.
+        var prev = GetWindow(targetScrcpyHwnd, GW_HWNDPREV);
+        var guard = 0;
+        while (prev != IntPtr.Zero && prev != overlayHwnd && (GetWindowLong(prev, GWL_EXSTYLE) & WS_EX_TOPMOST) != 0 && guard++ < 64)
+            prev = GetWindow(prev, GW_HWNDPREV);
+
+        if (prev == overlayHwnd)
+            return;
+
+        SetWindowPos(
+            overlayHwnd,
+            prev != IntPtr.Zero ? prev : HWND_NOTOPMOST,
+            0, 0, 0, 0,
+            SWP_NOSIZE | SWP_NOMOVE_FLAG | SWP_NOACTIVATE | SWP_SHOWWINDOW);
     }
 
     internal static bool IsOwnOrScrcpyWindow(IntPtr hwnd)
